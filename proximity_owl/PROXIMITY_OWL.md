@@ -80,10 +80,11 @@ All knobs live at the top of `proximity_owl.ino`:
 ## Notes
 
 - **PTC delta API.** This uses `ptc_get_node_delta(&touchButtons[pad])` from the
-  same `ptc.h` the firmware already includes. If your PTC library build doesn't
-  expose `ptc_get_node_delta`, the simplest fallback is to lower
-  `ptc_node_set_thresholds()` for a coarse near-touch "proximity", or use the
-  library's `ptc_get_node_signal()` / `ptc_get_node_reference()` and subtract.
+  same `ptc.h` the firmware already includes — confirmed present in the `PTC`
+  library bundled with megaTinyCore (`int16_t ptc_get_node_delta(cap_sensor_t*)`),
+  so no extra dependency is needed. If a stripped PTC build lacked it, the
+  fallback is to lower `ptc_node_set_thresholds()` for a coarse near-touch
+  "proximity".
 - **Eye geometry.** The owl reads well on any 9-LED layout because brightness,
   colour, blink and head-turn don't depend on exact LED positions. Only the dark
   pupil (`OWL_PUPIL_INDEX`) assumes the centre LED — adjust that one constant if
